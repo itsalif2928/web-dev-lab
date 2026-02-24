@@ -47,9 +47,36 @@
     
     <div id="output">Output will be displayed here.</div>
     
+   
+        <!---write your code here--->
+
     <script>
-        // write your code here
-    </script>
+    const changeColorBtn = document.getElementById("changeColor");
+    const addItemBtn = document.getElementById("addItem");
+    const itemList = document.getElementById("itemList");
+    const userInput = document.getElementById("userInput");
+    const outputDiv = document.getElementById("output");             <!---select items--->
+
+    // (a) Background Color changed 
+    changeColorBtn.addEventListener("click", function () {
+        document.body.style.backgroundColor = "#CCCCFF";
+    });
+
+    // (b) Add List Item in List
+    addItemBtn.addEventListener("click", function () {
+        const currentCount = itemList.getElementsByTagName("li").length;
+        const newItem = document.createElement("li");
+        newItem.className = "item";
+        newItem.textContent = "Item " + (currentCount + 1);
+        itemList.appendChild(newItem);
+    });
+
+    // (c) Live Update on Keyup
+    userInput.addEventListener("keyup", function () {
+        outputDiv.textContent = userInput.value;
+    });
+</script>
+
 </body>
 </html>
 
